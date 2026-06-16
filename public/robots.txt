@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Pages privées ou peu utiles pour l'indexation
+Disallow: /connexion
+Disallow: /espace-pro
+Disallow: /confidentialite
+Disallow: /cgv
+
+Sitemap: https://www.proservice.fr/sitemap.xml

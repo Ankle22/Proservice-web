@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import { PLAY_STORE_URL, APP_STORE_URL, APP_STORES_READY } from '../constants/appStores';
+
+const BADGE_GOOGLE_WEBP = `${process.env.PUBLIC_URL}/images/badges/google-play-fr.webp`;
+const BADGE_GOOGLE_PNG = `${process.env.PUBLIC_URL}/images/badges/google-play-fr.png`;
+const BADGE_APPLE_WEBP = `${process.env.PUBLIC_URL}/images/badges/app-store-fr.webp`;
+const BADGE_APPLE_PNG = `${process.env.PUBLIC_URL}/images/badges/app-store-fr.png`;
+
+function StoreBadgeImage({ webp, png, alt }) {
+  return (
+    <picture>
+      <source srcSet={webp} type="image/webp" />
+      <img
+        src={png}
+        alt={alt}
+        className="store-badge__img"
+        height={96}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
+function StoreLink({ href, label, webp, png, alt, onUnavailable }) {
+  const content = <StoreBadgeImage webp={webp} png={png} alt={alt} />;
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        className="store-badge"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="store-badge store-badge--soon"
+      aria-label={`${label} — bientôt disponible`}
+      onClick={onUnavailable}
+    >
+      {content}
+    </button>
+  );
+}
+
+export default function StoreBadges({ compact = false, className = '' }) {
+  const [notice, setNotice] = useState('');
+
+  const handleUnavailable = () => {
+    setNotice(
+      "L'application mobile ProService sera bientôt disponible sur l'App Store et Google Play."
+    );
+    setTimeout(() => setNotice(''), 5000);
+  };
+
+  return (
+    <div className={`store-badges ${compact ? 'store-badges--compact' : ''} ${className}`}>
+      <div className="store-badges__row">
+        <StoreLink
+          href={PLAY_STORE_URL}
+          label="Télécharger ProService sur Google Play"
+          webp={BADGE_GOOGLE_WEBP}
+          png={BADGE_GOOGLE_PNG}
+          alt="Disponible sur Google Play"
+          onUnavailable={handleUnavailable}
+        />
+        <StoreLink
+          href={APP_STORE_URL}
+          label="Télécharger ProService sur l'App Store"
+          webp={BADGE_APPLE_WEBP}
+          png={BADGE_APPLE_PNG}
+          alt="Télécharger dans l'App Store"
+          onUnavailable={handleUnavailable}
+        />
+      </div>
+      {!APP_STORES_READY && !compact && (
+        <p className="store-badges__hint">Application mobile en cours de déploiement</p>
+      )}
+      {notice && <p className="store-badges__notice" role="status">{notice}</p>}
+    </div>
+  );
+}
