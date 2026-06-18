@@ -1,7 +1,7 @@
 export const FAQ_ITEMS = [
   {
     q: 'Comment trouver un professionnel sur ProService ?',
-    a: 'Utilisez la barre de recherche en indiquant votre ville et le type de service. Vous pouvez aussi parcourir nos catégories populaires.',
+    a: 'Utilisez la barre de recherche en indiquant votre ville (Douala, Yaoundé…) et le type de service. Vous pouvez aussi parcourir nos catégories populaires.',
   },
   {
     q: 'Les professionnels sont-ils vérifiés ?',
@@ -9,7 +9,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Comment fonctionne le paiement ?',
-    a: "Le paiement s'effectue de manière sécurisée via la plateforme une fois la prestation confirmée.",
+    a: "Le paiement s'effectue en FCFA de manière sécurisée via la plateforme (Mobile Money, carte bancaire) une fois la prestation confirmée.",
   },
   {
     q: 'Puis-je annuler une réservation ?',

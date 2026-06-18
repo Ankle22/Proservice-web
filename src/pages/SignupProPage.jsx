@@ -150,7 +150,7 @@ export default function SignupProPage() {
                 <input
                   type="text"
                   name="city"
-                  placeholder="Paris, Lyon..."
+                  placeholder="Douala, Yaoundé, Bafoussam..."
                   value={form.city}
                   onChange={handleChange}
                   required

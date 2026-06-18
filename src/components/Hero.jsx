@@ -18,9 +18,9 @@ export default function Hero() {
             Trouvez le bon professionnel, au bon moment.
           </h1>
           <p className="hero__subtitle">
-            ProService connecte les clients avec des professionnels qualifiés,
-            rapides, fiables et sécurisés, près de chez vous. Réservez en quelques
-            clics et profitez d&apos;un service de qualité.
+            ProService connecte les clients avec des professionnels qualifiés
+            à Douala, Yaoundé et dans tout le Cameroun. Réservez en quelques
+            clics et payez en toute sécurité en FCFA.
           </p>
 
           <SearchBar />

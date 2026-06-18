@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Briefcase, LogOut, Users, MessageSquare } from 'lucide-react';
 import LegalPage from './LegalPage';
+import { CONTACT_EMAIL } from '../constants/locale';
 
 export function PrivacyPage() {
   return (
@@ -12,7 +13,7 @@ export function PrivacyPage() {
       </p>
       <p>
         Vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données
-        en nous contactant à contact@proservice.fr.
+        en nous contactant à {CONTACT_EMAIL}.
       </p>
     </LegalPage>
   );

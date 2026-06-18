@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Mail, User, MessageSquare, Send, CheckCircle } from 'lucide-react';
+import { CONTACT_EMAIL } from '../constants/locale';
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -61,7 +62,7 @@ export default function ContactPage() {
           <ul className="contact-info__list">
             <li>
               <Mail size={18} />
-              contact@proservice.fr
+              {CONTACT_EMAIL}
             </li>
             <li>
               <MessageSquare size={18} />

@@ -9,6 +9,7 @@ import {
   absoluteUrl,
 } from '../seo/siteConfig';
 import { FAQ_ITEMS } from '../constants/faq';
+import { CONTACT_EMAIL, COUNTRY } from '../constants/locale';
 import { getBreadcrumbItems } from '../seo/routesMeta';
 
 function buildFaqLd() {
@@ -37,7 +38,7 @@ function buildOrganizationLd() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'contact@proservice.fr',
+      email: CONTACT_EMAIL,
       availableLanguage: 'French',
     },
     sameAs: [
@@ -97,7 +98,7 @@ function buildServiceLd() {
     },
     areaServed: {
       '@type': 'Country',
-      name: 'France',
+      name: COUNTRY,
     },
     serviceType: [
       'Plomberie',

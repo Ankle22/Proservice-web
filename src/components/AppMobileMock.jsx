@@ -20,8 +20,8 @@ const CATEGORIES = [
 ];
 
 const FEATURED_PROS = [
-  { name: 'Karim B.', job: 'Plombier', rating: 4.9, city: 'Paris' },
-  { name: 'Sophie M.', job: 'Électricienne', rating: 4.8, city: 'Lyon' },
+  { name: 'Ibrahim A.', job: 'Plombier', rating: 4.9, city: 'Douala' },
+  { name: 'Grace E.', job: 'Électricienne', rating: 4.8, city: 'Yaoundé' },
 ];
 
 export default function AppMobileMock() {
@@ -42,7 +42,7 @@ export default function AppMobileMock() {
         <div className="app-mock__top">
           <div className="app-mock__location">
             <MapPin size={11} />
-            <span>Paris, 11ème</span>
+            <span>Douala, Akwa</span>
           </div>
           <button type="button" className="app-mock__notif" aria-hidden="true">
             <Bell size={14} />
