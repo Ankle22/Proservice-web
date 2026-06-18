@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.proservice.fr/</loc>
+    <loc>https://proservice-web.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/recherche</loc>
+    <loc>https://proservice-web.vercel.app/recherche</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/devenir-professionnel</loc>
+    <loc>https://proservice-web.vercel.app/devenir-professionnel</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/inscription</loc>
+    <loc>https://proservice-web.vercel.app/inscription</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/contact</loc>
+    <loc>https://proservice-web.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/aide</loc>
+    <loc>https://proservice-web.vercel.app/aide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.proservice.fr/ressources</loc>
+    <loc>https://proservice-web.vercel.app/ressources</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

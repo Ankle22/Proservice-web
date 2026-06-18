@@ -8,4 +8,4 @@ Disallow: /espace-pro
 Disallow: /confidentialite
 Disallow: /cgv
 
-Sitemap: https://www.proservice.fr/sitemap.xml
+Sitemap: https://proservice-web.vercel.app/sitemap.xml

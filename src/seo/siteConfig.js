@@ -7,7 +7,7 @@ export const TWITTER_HANDLE = '@proservice';
 
 /** URL publique du site — à définir dans .env pour la production */
 export const SITE_URL = (
-  process.env.REACT_APP_SITE_URL || 'https://www.proservice.cm'
+  process.env.REACT_APP_SITE_URL || 'https://proservice-web.vercel.app'
 ).replace(/\/$/, '');
 
 export function absoluteUrl(path = '/') {
