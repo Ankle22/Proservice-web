@@ -17,6 +17,10 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Comment devenir professionnel sur ProService ?',
-    a: 'Cliquez sur "Devenir professionnel", remplissez le formulaire d\'inscription et notre équipe validera votre profil sous 48h.',
+    a: 'Cliquez sur "Devenir professionnel", complétez le KYC puis payez votre abonnement (MoMo ou Orange Money). Le compte n\'est créé qu\'après paiement. Notre équipe validera ensuite votre profil sous 48 h.',
+  },
+  {
+    q: 'Quels sont les tarifs d\'accès pour les professionnels ?',
+    a: 'Les techniciens indépendants paient 2 500 FCFA/mois. Les entreprises paient 10 000 FCFA/mois. Des formules semestrielles (-10 %) et annuelles (2 mois offerts) sont disponibles.',
   },
 ];

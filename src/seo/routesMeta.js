@@ -67,6 +67,11 @@ export const ROUTES_META = {
     description: 'Accédez à votre espace professionnel ProService.',
     noindex: true,
   },
+  '/profil': {
+    title: `Mon profil | ${SITE_NAME}`,
+    description: 'Consultez et gérez votre profil ProService.',
+    noindex: true,
+  },
   '/ressources': {
     title: `Ressources pour les professionnels | ${SITE_NAME}`,
     description:

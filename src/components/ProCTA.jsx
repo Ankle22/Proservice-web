@@ -9,7 +9,7 @@ export default function ProCTA() {
           <h2>Vous êtes professionnel ?</h2>
           <p>Rejoignez ProService et développez votre activité</p>
         </div>
-        <AppLink to="/devenir-professionnel" className="btn btn--primary btn--lg pro-cta__btn">
+        <AppLink to="/devenir-professionnel" className="btn btn--outline btn--lg pro-cta__btn pro-cta__btn--light">
           Devenir professionnel
           <ChevronRight size={20} />
         </AppLink>

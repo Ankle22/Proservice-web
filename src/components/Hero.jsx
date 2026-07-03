@@ -13,14 +13,14 @@ export default function Hero() {
     <section className="hero" id="accueil">
       <div className="container hero__grid">
         <div className="hero__content">
-          <span className="hero__tag">LA SOLUTION SIMPLE ET RAPIDE</span>
+
           <h1 className="hero__title">
-            Trouvez le bon professionnel, au bon moment.
+            Le professionnel le plus proche, en quelques clics.
           </h1>
           <p className="hero__subtitle">
-            ProService connecte les clients avec des professionnels qualifiés
-            à Douala, Yaoundé et dans tout le Cameroun. Réservez en quelques
-            clics et payez en toute sécurité en FCFA.
+            ProService géolocalise les techniciens et entreprises qualifiés près de
+            chez vous à Douala, Yaoundé et dans tout le Cameroun. Comparez, réservez
+            et payez en FCFA en toute sécurité.
           </p>
 
           <SearchBar />

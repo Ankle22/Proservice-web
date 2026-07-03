@@ -6,6 +6,7 @@ import {
   Hammer,
   Wind,
   LayoutGrid,
+  Users,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { SERVICE_CATEGORIES } from '../constants/categories';
@@ -19,12 +20,16 @@ const ICONS = {
   climatisation: Wind,
 };
 
-const DISPLAY_CATEGORIES = SERVICE_CATEGORIES.slice(0, 6);
+const DISPLAY_CATEGORIES = SERVICE_CATEGORIES.filter((c) => c.id !== 'groupe-personnes').slice(0, 5);
 
 export default function Categories() {
   const navigate = useNavigate();
 
   const handleCategoryClick = (categoryId) => {
+    if (categoryId === 'groupe-personnes') {
+      navigate('/groupes');
+      return;
+    }
     navigate(`/recherche?categorie=${categoryId}`);
   };
 
@@ -53,6 +58,16 @@ export default function Categories() {
               </button>
             );
           })}
+          <button
+            type="button"
+            className="category-card category-card--group"
+            onClick={() => handleCategoryClick('groupe-personnes')}
+          >
+            <div className="category-card__icon">
+              <Users size={32} strokeWidth={1.5} />
+            </div>
+            <span className="category-card__label">Groupe de personnes</span>
+          </button>
           <button
             type="button"
             className="category-card category-card--more"

@@ -1,87 +1,80 @@
-import { useState } from 'react';
-import { CheckCircle } from 'lucide-react';
-import { FacebookIcon, InstagramIcon, LinkedinIcon } from './SocialIcons';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import Logo from './Logo';
 import StoreBadges from './StoreBadges';
 import { AppLink } from './AppLink';
+import { getSession, subscribeAuthChange } from '../utils/auth';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_TEL,
+  
+  CONTACT_ADDRESS,
+} from '../constants/locale';
 
-const USEFUL_LINKS = [
-  { to: '/#accueil', label: 'Accueil' },
-  { to: '/#a-propos', label: 'À propos' },
-  { to: '/#services', label: 'Nos services' },
-  { to: '/#comment-ca-marche', label: 'Comment ça marche' },
-  { to: '/#telecharger-app', label: 'Application mobile' },
+const PUBLIC_LEGAL_LINKS = [
+  { to: '/confidentialite', label: 'Politique de confidentialité' },
+  { to: '/cgv', label: 'Conditions générales (CGV)' },
+  { to: '/aide', label: 'Aide & FAQ' },
+  { to: '/contact', label: 'Nous contacter' },
+];
+
+const PUBLIC_ACCESS_LINKS = [
+  { to: '/connexion', label: 'Se connecter' },
+  { to: '/inscription', label: "Créer un compte client" },
+  { to: '/devenir-professionnel', label: 'Devenir professionnel' },
+];
+
+const APP_LEGAL_LINKS = [
+  { to: '/aide', label: 'Aide' },
+  { to: '/confidentialite', label: 'Confidentialité' },
+  { to: '/cgv', label: 'CGV' },
   { to: '/contact', label: 'Contact' },
 ];
 
-const CLIENT_LINKS = [
-  { to: '/connexion', label: 'Se connecter' },
-  { to: '/inscription', label: "S'inscrire" },
-  { to: '/aide', label: 'Aide / FAQ' },
-  { to: '/confidentialite', label: 'Politique de confidentialité' },
-];
-
-const PRO_LINKS = [
-  { to: '/devenir-professionnel', label: 'Devenir professionnel' },
-  { to: '/espace-pro', label: 'Espace pro' },
-  { to: '/ressources', label: 'Ressources' },
-  { to: '/cgv', label: 'Conditions générales' },
-];
-
-export default function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSent, setNewsletterSent] = useState(false);
-
-  const handleNewsletter = async (e) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-
-    const subscribers = JSON.parse(localStorage.getItem('proservice_newsletter') || '[]');
-    if (!subscribers.includes(newsletterEmail.trim())) {
-      subscribers.push(newsletterEmail.trim());
-      localStorage.setItem('proservice_newsletter', JSON.stringify(subscribers));
-    }
-
-    setNewsletterSent(true);
-    setNewsletterEmail('');
-  };
-
+function VisitorFooter() {
   return (
-    <footer className="footer">
-      <div className="container footer__grid">
-        <div className="footer__brand">
-          <div className="footer__logo">
-            <Logo showText={false} size={36} />
-            <span className="footer__logo-text">
+    <footer className="footer footer--public">
+      <div className="container footer__public-grid">
+        <div className="footer__public-brand">
+          <div className="footer__public-logo">
+            <Logo showText={false} size={32} variant="footer" />
+            <span className="footer__public-name">
               <span className="footer__logo-pro">Pro</span>
               <span className="footer__logo-service">Service</span>
             </span>
           </div>
-          <p className="footer__desc">
-            ProService est la plateforme qui connecte les clients avec des
-            professionnels qualifiés pour tous vos besoins de services à domicile.
-          </p>
-          <div className="footer__stores">
-            <p>Téléchargez l&apos;application</p>
+          
+          <div className="footer__public-stores">
+            <p className="footer__public-stores-label">Application mobile</p>
             <StoreBadges compact />
           </div>
-          <div className="footer__social">
-            <a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noreferrer">
-              <FacebookIcon size={20} />
-            </a>
-            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer">
-              <InstagramIcon size={20} />
-            </a>
-            <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">
-              <LinkedinIcon size={20} />
-            </a>
-          </div>
         </div>
 
-        <div className="footer__col">
-          <h4>Liens utiles</h4>
-          <ul>
-            {USEFUL_LINKS.map((link) => (
+        <div className="footer__public-block">
+          <h4>Contact ProService</h4>
+          <ul className="footer__public-contact">
+            <li>
+              <Mail size={15} aria-hidden />
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </li>
+            <li>
+              <Phone size={15} aria-hidden />
+              <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
+            </li>
+            <li>
+              <MapPin size={15} aria-hidden />
+              <span>{CONTACT_ADDRESS}</span>
+            </li>
+            
+          </ul>
+        </div>
+
+        <div className="footer__public-block">
+          <h4>Mentions légales</h4>
+          <ul className="footer__public-links">
+            {PUBLIC_LEGAL_LINKS.map((link) => (
               <li key={link.to}>
                 <AppLink to={link.to}>{link.label}</AppLink>
               </li>
@@ -89,59 +82,77 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="footer__col">
-          <h4>Pour les clients</h4>
-          <ul>
-            {CLIENT_LINKS.map((link) => (
+        <div className="footer__public-block">
+          <h4>Accès rapide</h4>
+          <ul className="footer__public-links">
+            {PUBLIC_ACCESS_LINKS.map((link) => (
               <li key={link.to}>
                 <AppLink to={link.to}>{link.label}</AppLink>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="footer__col">
-          <h4>Pour les professionnels</h4>
-          <ul>
-            {PRO_LINKS.map((link) => (
-              <li key={link.to}>
-                <AppLink to={link.to}>{link.label}</AppLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="footer__newsletter">
-          <h4>Newsletter</h4>
-          <p>Recevez nos actualités et offres exclusives.</p>
-          {newsletterSent ? (
-            <p className="newsletter-success">
-              <CheckCircle size={16} />
-              Merci pour votre inscription !
-            </p>
-          ) : (
-            <form className="newsletter-form" onSubmit={handleNewsletter}>
-              <input
-                type="email"
-                placeholder="Votre email"
-                aria-label="Email newsletter"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                required
-              />
-              <button type="submit" className="btn btn--primary btn--sm">
-                S&apos;abonner
-              </button>
-            </form>
-          )}
         </div>
       </div>
 
-      <div className="footer__bottom">
-        <div className="container">
-          <p>&copy; 2024 ProService. Tous droits réservés.</p>
+      <div className="footer__public-bottom">
+        <div className="container footer__public-bottom-inner">
+          <p>&copy; {new Date().getFullYear()} ProService. Tous droits réservés.</p>
         </div>
       </div>
     </footer>
   );
+}
+
+function ConnectedFooter() {
+  return (
+    <footer className="footer footer--app">
+      <div className="container footer__connected">
+        <div className="footer__connected-row">
+          <div className="footer__connected-brand">
+            <Logo showText={false} size={26} variant="footer" />
+            <span className="footer__connected-name">
+              <span className="footer__logo-pro">Pro</span>
+              <span className="footer__logo-service">Service</span>
+            </span>
+          </div>
+
+          <div className="footer__connected-stores">
+            <span className="footer__connected-stores-label">Télécharger l&apos;app</span>
+            <StoreBadges compact transparentBg />
+          </div>
+
+          <nav className="footer__connected-legal" aria-label="Assistance et légal">
+            <ul>
+              {APP_LEGAL_LINKS.map((link) => (
+                <li key={link.to}>
+                  <AppLink to={link.to}>{link.label}</AppLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <p className="footer__connected-copy">
+            &copy; {new Date().getFullYear()} ProService
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Footer() {
+  const location = useLocation();
+  const [session, setSession] = useState(() => getSession());
+
+  useEffect(() => {
+    setSession(getSession());
+  }, [location.pathname]);
+
+  useEffect(() => subscribeAuthChange(() => setSession(getSession())), []);
+
+  if (session) {
+    return <ConnectedFooter />;
+  }
+
+  return <VisitorFooter />;
 }

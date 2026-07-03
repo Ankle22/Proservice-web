@@ -1,17 +1,35 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, User, MessageSquare, Send, CheckCircle } from 'lucide-react';
+import { Mail, User, MessageSquare, Send, CheckCircle, Handshake, AlertTriangle } from 'lucide-react';
 import { CONTACT_EMAIL } from '../constants/locale';
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
   const proName = searchParams.get('pro') || '';
+  const mode = searchParams.get('mode') || 'direct';
+  const isMediation = mode === 'mediation';
+  const isSos = searchParams.get('sos') === '1';
+  const subjectParam = searchParams.get('subject') || '';
 
   const [form, setForm] = useState({
     name: '',
     email: '',
-    subject: proName ? `Demande pour ${proName}` : '',
-    message: proName ? `Bonjour, je souhaite contacter ${proName} pour un service.` : '',
+    subject: subjectParam
+      ? `Assistance contrat partenaires`
+      : isSos
+        ? 'Suivi demande SOS'
+        : proName
+          ? `${isMediation ? '[Médiation] ' : ''}Demande pour ${proName}`
+          : '',
+    message: subjectParam
+      ? 'Bonjour, je souhaite être accompagné(e) pour un contrat partenaire.'
+      : isSos
+        ? 'Bonjour, je souhaite suivre ma demande d\'intervention SOS.'
+        : proName
+          ? isMediation
+            ? `Bonjour, je souhaite contacter ${proName} via la médiation ProService.`
+            : `Bonjour, je souhaite contacter ${proName} pour un service.`
+          : '',
   });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -55,6 +73,21 @@ export default function ContactPage() {
       <div className="container contact-grid">
         <div className="contact-info">
           <h1>Contactez-nous</h1>
+          {isMediation && proName && (
+            <div className="contact-mode-banner contact-mode-banner--mediation">
+              <Handshake size={18} />
+              <p>
+                <strong>Médiation ProService</strong> — Votre demande sera traitée
+                par notre équipe avant mise en relation avec {proName}.
+              </p>
+            </div>
+          )}
+          {isSos && (
+            <div className="contact-mode-banner contact-mode-banner--sos">
+              <AlertTriangle size={18} />
+              <p><strong>Suivi SOS</strong> — Intervention urgente en cours de traitement.</p>
+            </div>
+          )}
           <p>
             Une question, une suggestion ou besoin d&apos;aide ? Remplissez le formulaire
             et nous vous répondrons rapidement.

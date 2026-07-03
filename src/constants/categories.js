@@ -9,6 +9,7 @@ export const SERVICE_CATEGORIES = [
   { id: 'serrurerie', label: 'Serrurerie' },
   { id: 'maconnerie', label: 'Maçonnerie' },
   { id: 'demenagement', label: 'Déménagement' },
+  { id: 'groupe-personnes', label: 'Groupe de personnes' },
 ];
 
 export const CATEGORY_BY_ID = Object.fromEntries(

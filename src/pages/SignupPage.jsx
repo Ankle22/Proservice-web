@@ -1,9 +1,16 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { User, Mail, Phone, Lock } from 'lucide-react';
+import TermsAcceptanceModal from '../components/TermsAcceptanceModal';
+import AuthLayout from '../components/AuthLayout';
+import { ACCOUNT_TYPES, VALIDATION_STATUS } from '../constants/accounts';
+import { PHONE_PLACEHOLDER } from '../constants/locale';
+import { registerUser, setSession, buildSessionFromUser } from '../utils/auth';
 
 export default function SignupPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get('redirect');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -13,10 +20,36 @@ export default function SignupPage() {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setError('');
+  };
+
+  const completeRegistration = async () => {
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 800));
+
+    const result = registerUser({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      password: form.password,
+      accountType: ACCOUNT_TYPES.CLIENT,
+      validationStatus: VALIDATION_STATUS.VALIDATED,
+    });
+
+    setLoading(false);
+
+    if (result.error) {
+      setError(result.error);
+      return;
+    }
+
+    setSession(buildSessionFromUser(result.user));
+    navigate(redirectTo && redirectTo.startsWith('/') ? redirectTo : '/');
   };
 
   const handleSubmit = async (e) => {
@@ -32,40 +65,23 @@ export default function SignupPage() {
       return;
     }
 
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 800));
-
-    const users = JSON.parse(localStorage.getItem('proservice_users') || '[]');
-    if (users.some((u) => u.email === form.email.trim())) {
-      setLoading(false);
-      setError('Un compte existe déjà avec cet email.');
+    if (!termsAccepted) {
+      setTermsModalOpen(true);
       return;
     }
 
-    const newUser = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      password: form.password,
-      role: 'client',
-    };
+    await completeRegistration();
+  };
 
-    users.push(newUser);
-    localStorage.setItem('proservice_users', JSON.stringify(users));
-    localStorage.setItem('proservice_session', JSON.stringify({
-      email: newUser.email,
-      name: newUser.name,
-      role: newUser.role,
-    }));
-
-    setLoading(false);
-    navigate('/');
+  const handleTermsAccept = () => {
+    setTermsAccepted(true);
+    setTermsModalOpen(false);
+    completeRegistration();
   };
 
   return (
-    <div className="page page--auth">
-      <div className="auth-card auth-card--wide">
-        <h1>Créer un compte client</h1>
+    <AuthLayout context="signup" cardClassName="auth-card--signup" pageClassName="page--signup">
+      <h1>Créer un compte client</h1>
         <p className="auth-card__subtitle">
           Inscrivez-vous pour publier des demandes et réserver des professionnels
         </p>
@@ -78,9 +94,9 @@ export default function SignupPage() {
               <input
                 type="text"
                 name="name"
-                placeholder="Jean Dupont"
                 value={form.name}
                 onChange={handleChange}
+                placeholder="Ex. Amélie Fotso"
                 required
               />
             </div>
@@ -93,9 +109,9 @@ export default function SignupPage() {
               <input
                 type="email"
                 name="email"
-                placeholder="votre@email.com"
                 value={form.email}
                 onChange={handleChange}
+                placeholder="votre@email.com"
                 required
               />
             </div>
@@ -108,9 +124,9 @@ export default function SignupPage() {
               <input
                 type="tel"
                 name="phone"
-                placeholder="06 12 34 56 78"
                 value={form.phone}
                 onChange={handleChange}
+                placeholder={PHONE_PLACEHOLDER}
                 required
               />
             </div>
@@ -124,9 +140,9 @@ export default function SignupPage() {
                 <input
                   type="password"
                   name="password"
-                  placeholder="••••••••"
                   value={form.password}
                   onChange={handleChange}
+                  placeholder="6 car. min."
                   required
                 />
               </div>
@@ -139,9 +155,9 @@ export default function SignupPage() {
                 <input
                   type="password"
                   name="confirmPassword"
-                  placeholder="••••••••"
                   value={form.confirmPassword}
                   onChange={handleChange}
+                  placeholder="Confirmer"
                   required
                 />
               </div>
@@ -150,18 +166,40 @@ export default function SignupPage() {
 
           {error && <p className="form-error">{error}</p>}
 
+          <p className="auth-terms-hint">
+            {termsAccepted ? (
+              <>Conditions générales acceptées.{' '}</>
+            ) : (
+              <>Avant de créer votre compte, vous devez accepter nos conditions.{' '}</>
+            )}
+            <button
+              type="button"
+              className="auth-terms-hint__link"
+              onClick={() => setTermsModalOpen(true)}
+            >
+              Lire les conditions générales
+            </button>
+          </p>
+
           <button type="submit" className="btn btn--primary btn--full" disabled={loading}>
             {loading ? 'Création...' : "S'inscrire"}
           </button>
         </form>
 
+        <TermsAcceptanceModal
+          open={termsModalOpen}
+          onClose={() => setTermsModalOpen(false)}
+          onAccept={handleTermsAccept}
+        />
+
         <p className="auth-card__footer">
           Vous êtes professionnel ?{' '}
-          <Link to="/devenir-professionnel">Rejoindre en tant que pro</Link>
+          <Link to="/devenir-professionnel">Parcours KYC technicien / entreprise</Link>
           {' · '}
-          <Link to="/connexion">Déjà inscrit ?</Link>
+          <Link to={redirectTo ? `/connexion?redirect=${encodeURIComponent(redirectTo)}` : '/connexion'}>
+            Déjà inscrit ?
+          </Link>
         </p>
-      </div>
-    </div>
+    </AuthLayout>
   );
 }

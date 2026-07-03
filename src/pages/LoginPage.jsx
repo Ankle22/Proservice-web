@@ -1,9 +1,22 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import AuthLayout from '../components/AuthLayout';
+import Button from '../components/Button';
+import { useToast } from '../contexts/ToastContext';
+import {
+  findUserByEmail,
+  setSession,
+  buildSessionFromUser,
+  getPostLoginPath,
+} from '../utils/auth';
+import { ACCOUNT_TYPES } from '../constants/accounts';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { toast } = useToast();
+  const redirectTo = searchParams.get('redirect');
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
@@ -26,36 +39,42 @@ export default function LoginPage() {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
 
-    const users = JSON.parse(localStorage.getItem('proservice_users') || '[]');
-    const user = users.find(
-      (u) => u.email === form.email.trim() && u.password === form.password
-    );
-
+    const user = findUserByEmail(form.email);
     setLoading(false);
 
-    if (!user) {
+    if (!user || user.password !== form.password) {
       setError('Email ou mot de passe incorrect.');
       return;
     }
 
-    localStorage.setItem('proservice_session', JSON.stringify({
-      email: user.email,
-      name: user.name,
-      role: user.role,
-    }));
+    setSession(buildSessionFromUser(user));
+    toast.success(`Bienvenue, ${user.name} !`);
 
-    navigate(user.role === 'pro' ? '/espace-pro' : '/');
+    if (redirectTo && redirectTo.startsWith('/')) {
+      if (
+        redirectTo.startsWith('/demande/') &&
+        user.accountType !== ACCOUNT_TYPES.CLIENT
+      ) {
+        setError('Seuls les comptes clients peuvent contacter un professionnel.');
+        return;
+      }
+      navigate(redirectTo);
+      return;
+    }
+
+    navigate(getPostLoginPath());
   };
 
   return (
-    <div className="page page--auth">
-      <div className="auth-card">
-        <h1>Se connecter</h1>
-        <p className="auth-card__subtitle">
-          Accédez à votre espace client ou professionnel
-        </p>
+    <AuthLayout context="login">
+      <h1>Se connecter</h1>
+      <p className="auth-card__subtitle">
+        {redirectTo
+          ? 'Connectez-vous pour contacter un professionnel et envoyer votre demande.'
+          : 'Accédez à votre espace client, professionnel ou administrateur'}
+      </p>
 
-        <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
           <label className="form-field">
             <span>Email</span>
             <div className="form-field__input-wrap">
@@ -96,16 +115,26 @@ export default function LoginPage() {
 
           {error && <p className="form-error">{error}</p>}
 
-          <button type="submit" className="btn btn--primary btn--full" disabled={loading}>
-            {loading ? 'Connexion...' : 'Se connecter'}
-          </button>
+          <Button type="submit" className="btn--full" loading={loading}>
+            Se connecter
+          </Button>
         </form>
 
         <p className="auth-card__footer">
           Pas encore de compte ?{' '}
-          <Link to="/inscription">Créer un compte</Link>
+          <Link to={redirectTo ? `/inscription?redirect=${encodeURIComponent(redirectTo)}` : '/inscription'}>
+            Créer un compte client
+          </Link>
+          {' · '}
+          <Link to="/devenir-professionnel">Devenir professionnel</Link>
         </p>
-      </div>
-    </div>
+
+      <p className="login-admin-hint">
+        Comptes démo :{' '}
+        <code>demo@client.cm</code> / <code>demo123</code>
+        {' · '}
+        <code>admin@proservice.cm</code> / <code>admin123</code>
+      </p>
+    </AuthLayout>
   );
 }
